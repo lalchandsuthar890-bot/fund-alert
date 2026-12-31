@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Alpha Fund — Daily Ad Tracker</title>
+<title>Alpha Fund</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
@@ -21,8 +21,6 @@
   --accent-bg:#eef2ff;
   --ok:#059669;
   --ok-bg:#ecfdf5;
-  --wa:#d97706;
-  --wa-bg:#fffbeb;
   --bad:#dc2626;
   --bad-bg:#fef2f2;
   --shadow:0 4px 14px rgba(15,23,42,.05);
@@ -34,39 +32,25 @@ body{
   font:14px/1.45 'Inter',system-ui,-apple-system,sans-serif;
   min-height:100vh;
 }
-main{max-width:540px;margin:auto;padding:16px 14px 100px}
+main{max-width:520px;margin:auto;padding:16px 14px 40px}
 
-/* Top Bar */
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px}
-.topbar h1{margin:0;font:700 21px 'Space Grotesk',sans-serif;color:var(--text)}
+.topbar h1{margin:0;font:700 22px 'Space Grotesk',sans-serif;color:var(--text)}
 .topbar h1 span{color:var(--accent)}
 .badge{
   font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-bg);
   border:1px solid rgba(5,150,105,.25);padding:5px 10px;border-radius:999px;
 }
 
-/* Bento Stats */
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.b-box{
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:12px 6px;text-align:center;box-shadow:var(--shadow);
-}
-.b-box b{display:block;font:700 22px 'Space Grotesk',sans-serif;line-height:1.1}
-.b-box span{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px;display:block}
-.ok b{color:var(--ok)}.wa b{color:var(--wa)}.bad b{color:var(--bad)}
-
-/* Cards */
 .card{
   background:var(--card);border:1px solid var(--line);border-radius:16px;
   padding:15px;margin-bottom:12px;box-shadow:var(--shadow);
 }
-.card.low-alert{border-color:rgba(220,38,38,.45);background:#fffdfd}
-.card.warn-alert{border-color:rgba(217,119,6,.45)}
+.card.low{border-color:rgba(220,38,38,.45)}
 .card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .card-hd h2{margin:0;font:700 15px 'Space Grotesk',sans-serif}
 
-/* Form */
-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:10px}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:9px}
 input,select{
   width:100%;min-width:0;font:14px 'Inter',sans-serif;color:var(--text);
   background:#f8fafc;border:1px solid var(--line);border-radius:10px;
@@ -75,94 +59,78 @@ input,select{
 input:focus,select:focus{outline:none;border-color:var(--accent);background:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}
 
-/* Buttons */
 button,a.btn{
-  font:600 12.5px 'Inter',sans-serif;color:var(--text);
+  font:600 13px 'Inter',sans-serif;color:var(--text);
   background:#fff;border:1px solid var(--line);border-radius:10px;
-  padding:8px 11px;min-height:36px;cursor:pointer;text-decoration:none;
-  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  padding:9px 12px;min-height:38px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
 }
 button:active,a.btn:active{transform:scale(.97);background:var(--card2)}
 button.primary{
-  width:100%;min-height:44px;margin-top:13px;
+  width:100%;min-height:44px;margin-top:12px;
   background:var(--accent);color:#fff;border:0;
   font-weight:700;font-size:14px;border-radius:12px;
   box-shadow:0 5px 14px rgba(79,70,229,.22);
 }
-.btn-xs{padding:6px 9px;min-height:30px;font-size:11.5px;border-radius:8px}
-.btn-ok{background:var(--ok-bg);border-color:rgba(5,150,105,.3);color:var(--ok)}
-.btn-wa{background:var(--ok-bg);border-color:rgba(5,150,105,.3);color:var(--ok)}
+.btn-xs{padding:6px 10px;min-height:30px;font-size:11.5px;border-radius:8px}
+.btn-spend{background:#fff7ed;border-color:rgba(234,88,12,.3);color:#c2410c;font-weight:700}
+.btn-add{background:var(--ok-bg);border-color:rgba(5,150,105,.3);color:var(--ok);font-weight:700}
+.btn-copy{background:var(--accent-bg);border-color:rgba(79,70,229,.3);color:var(--accent);font-weight:700}
 .btn-del{color:var(--bad);border-color:rgba(220,38,38,.25);background:var(--bad-bg)}
 
 /* Client Fund Card */
-.c-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.c-name{font:700 16px 'Space Grotesk',sans-serif;color:var(--text)}
-.c-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
-.pill{
-  font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;
-  border:1px solid currentColor;white-space:nowrap;
-}
-.pill.ok{color:var(--ok);background:var(--ok-bg)}
-.pill.wa{color:var(--wa);background:var(--wa-bg)}
-.pill.bad{color:var(--bad);background:var(--bad-bg)}
-
-.fund-hero{
-  display:flex;align-items:baseline;justify-content:space-between;
+.c-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.c-name{font:700 17px 'Space Grotesk',sans-serif;color:var(--text)}
+.c-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.rem-box{
+  display:flex;align-items:center;justify-content:space-between;
   background:#f8fafc;border:1px solid var(--line);border-radius:12px;
-  padding:11px 12px;margin:10px 0 8px;
+  padding:12px 14px;margin:10px 0;
 }
-.fund-amt{font:700 24px 'Space Grotesk',sans-serif;color:var(--text)}
-.fund-days{font-size:12px;font-weight:700;color:var(--accent)}
-.fund-days.bad{color:var(--bad)}.fund-days.wa{color:var(--wa)}
+.rem-lbl{font-size:12px;color:var(--muted);font-weight:600}
+.rem-amt{font:700 26px 'Space Grotesk',sans-serif;color:var(--text)}
+.rem-amt.low{color:var(--bad)}
 
-.bar{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:6px 0 10px}
-.bar i{display:block;height:100%;background:var(--ok)}
-.bar.wa i{background:var(--wa)}.bar.bad i{background:var(--bad)}
+.inline-box{display:flex;gap:6px;margin-top:9px}
+.inline-box input{margin:0;flex:1;padding:9px 11px}
 
-.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.meta-box{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:7px 8px;text-align:center}
-.meta-box small{display:block;font-size:10px;color:var(--muted);font-weight:600}
-.meta-box strong{font-size:12.5px;color:var(--text)}
-
-.inline-box{display:flex;gap:6px;margin-top:8px}
-.inline-box input{margin:0;flex:1;padding:8px 10px;font-size:13px}
-
-.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.acts>*{flex:1;min-width:82px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.acts>*{flex:1;min-width:85px}
 .mu{color:var(--muted);font-size:12px}
-[hidden]{display:none!important}
-
-/* Bottom Nav */
-.nav{
-  position:fixed;left:0;right:0;bottom:0;
-  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
-  border-top:1px solid var(--line);
-  padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));
-  display:flex;gap:8px;justify-content:center;z-index:50;
-}
-.nav button{
-  flex:1;max-width:165px;background:transparent;border:0;color:var(--muted);
-  font-weight:700;font-size:13px;min-height:40px;border-radius:10px;
-}
-.nav button:active{background:var(--card2);color:var(--text)}
+details.cfg summary{font-size:12.5px;font-weight:700;color:var(--accent);cursor:pointer}
 </style>
 </head>
 <body>
 <main>
   <div class="topbar">
     <h1>ALPHA <span>FUND</span></h1>
-    <span class="badge">● DAILY ALERT</span>
+    <span class="badge">● +6% TOP-UP</span>
   </div>
 
-  <div id="stats" class="bento"></div>
+  <!-- BEP20 Payment Address Setting -->
+  <div class="card">
+    <details class="cfg">
+      <summary>💳 BEP20 Payment Address &amp; Fee Settings</summary>
+      <label>USDT BEP20 Address (Status me niche jayega)
+        <input id="bepAddr" maxlength="120" placeholder="0x...">
+      </label>
+      <div class="row">
+        <label>Top-up Fee (%)
+          <input id="feePct" type="number" min="0" max="100" step="0.5" placeholder="6">
+        </label>
+        <div style="display:flex;align-items:end">
+          <button type="button" class="primary" id="saveCfg" style="margin:0;min-height:40px">Save Settings</button>
+        </div>
+      </div>
+      <p class="mu" id="cfgMsg" style="margin:6px 0 0"></p>
+    </details>
+  </div>
 
-  <!-- Add / Edit Form -->
-  <div class="card" id="formCard">
+  <!-- Add Client Form -->
+  <div class="card">
     <div class="card-hd">
-      <h2 id="formHeading">⚡ Add Ad Account</h2>
-      <button type="button" class="btn-xs" id="resetBtn">Reset</button>
+      <h2>⚡ Add New Client Fund</h2>
     </div>
-
     <div class="row">
       <label style="flex:2">Client ka naam
         <input id="name" placeholder="e.g. Rahul Trades" maxlength="80">
@@ -174,83 +142,40 @@ button.primary{
         </select>
       </label>
     </div>
-
-    <label>Ad Account / Note (optional)
-      <input id="acc" placeholder="e.g. USA Account #2 or @username" maxlength="100">
+    <label>First Funded Amount (e.g. 50)
+      <input id="funded" type="number" step="0.01" min="0" inputmode="decimal" placeholder="50">
     </label>
-
-    <div class="row">
-      <label>Total Fund Added
-        <input id="added" type="number" step="0.01" min="0" inputmode="decimal" placeholder="100">
-      </label>
-      <label>Total Spent (Ab tak)
-        <input id="spent" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0">
-      </label>
-    </div>
-
-    <div class="row">
-      <label>Avg. Daily Spend
-        <input id="daily" type="number" step="0.01" min="0" inputmode="decimal" placeholder="20">
-      </label>
-      <label>Low Alert Limit
-        <input id="alertAt" type="number" step="0.01" min="0" inputmode="decimal" placeholder="25">
-      </label>
-    </div>
-
-    <button class="primary" id="save" type="button">+ Account Save Karo</button>
+    <button class="primary" id="addClient" type="button">+ Client Add Karo</button>
   </div>
 
-  <!-- Search & Filter -->
-  <div class="row card">
-    <input id="q" placeholder="Search client or account…">
-    <select id="filter">
-      <option value="">All accounts</option>
-      <option value="bad">Low Fund (Alert)</option>
-      <option value="wa">Ending Soon</option>
-      <option value="ok">Healthy</option>
-    </select>
-  </div>
-
+  <!-- Client List -->
   <div id="list"></div>
 </main>
 
-<nav class="nav">
-  <button type="button" data-go="formCard">➕ Add</button>
-  <button type="button" data-go="stats">📊 Summary</button>
-  <button type="button" data-go="q">📋 Accounts</button>
-</nav>
-
 <script>
-const $=i=>document.getElementById(i),KEY="alphaFund_v1";
-let items={},editing=null;
+const $=i=>document.getElementById(i);
+const KEY="alphaFund_simple_v1", CFG_KEY="alphaFund_cfg_v1";
+const DEFAULT_CFG={bep:"0xDEFC6E7Ce3A2245E1920C85669d95f33e1249aab",fee:6};
 
-const fmtMoney=(cur,n)=>{
-  const num=Number(n||0);
-  if(cur==="₹")return "₹"+num.toLocaleString("en-IN",{maximumFractionDigits:2});
-  return "$"+num.toLocaleString("en-US",{maximumFractionDigits:2});
+let items={}, cfg={...DEFAULT_CFG};
+
+const fmt=(cur,n)=>{
+  const v=Number(n||0);
+  if(cur==="₹")return "₹"+v.toLocaleString("en-IN",{maximumFractionDigits:2});
+  return "$"+v.toLocaleString("en-US",{maximumFractionDigits:2});
 };
 
-function getInfo(x){
-  const added=Number(x.added||0);
-  const spent=Number(x.spent||0);
-  const rem=added-spent;
-  const daily=Number(x.daily||0);
-  const alertAt=Number(x.alertAt||0);
-  const daysLeft=daily>0?Math.max(0,rem/daily):null;
-  let state="ok",label="Healthy";
-  if(rem<=0 || rem<=alertAt){state="bad";label="LOW FUND";}
-  else if(daysLeft!==null && daysLeft<=2){state="wa";label="Top Up Soon";}
-  return{added,spent,rem,daily,alertAt,daysLeft,state,label};
-}
+function saveData(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+function saveCfgData(){try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg))}catch(e){}}
 
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 
-function copyBtn(get,label="📋 Copy Update",cls=""){
+function copyBtn(get,label="📋 Copy Status",cls="btn-copy"){
   const b=el("button",label,cls);b.type="button";
   b.onclick=async()=>{
-    const text=get();let ok=false;
-    try{await navigator.clipboard.writeText(text);ok=true}catch(e){
-      const t=document.createElement("textarea");t.value=text;document.body.append(t);t.select();
+    const txt=get();let ok=false;
+    try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
+      const t=document.createElement("textarea");t.value=txt;document.body.append(t);t.select();
       try{ok=document.execCommand("copy")}catch(_){}t.remove();
     }
     b.textContent=ok?"✓ Copied":"Error";
@@ -259,90 +184,72 @@ function copyBtn(get,label="📋 Copy Update",cls=""){
   return b;
 }
 
-function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
-
 function render(){
-  const all=Object.entries(items);
-  const cOk=all.filter(([,x])=>getInfo(x).state==="ok").length;
-  const cWa=all.filter(([,x])=>getInfo(x).state==="wa").length;
-  const cBad=all.filter(([,x])=>getInfo(x).state==="bad").length;
+  const all=Object.entries(items).sort((a,b)=>b[1].updatedAt-a[1].updatedAt);
+  const list=$("list");list.replaceChildren();
 
-  $("stats").replaceChildren(
-    ...[["ok",cOk,"Healthy"],["wa",cWa,"Soon"],["bad",cBad,"Low Fund"]].map(([k,n,t])=>{
-      const d=el("div","","b-box "+k);d.append(el("b",n),el("span",t));return d;
-    })
-  );
+  if(!all.length){
+    list.append(el("div","Abhi koi client nahi hai. Upar se first funded amount daal kar add karo.","card mu"));
+    return;
+  }
 
-  const q=$("q").value.toLowerCase(),f=$("filter").value;
-  const rank={bad:0,wa:1,ok:2};
-  const rows=all
-    .filter(([,x])=>(x.name+" "+(x.acc||"")).toLowerCase().includes(q)&&(!f||getInfo(x).state===f))
-    .sort((a,b)=>rank[getInfo(a[1]).state]-rank[getInfo(b[1]).state]);
+  for(const[id,x]of all){
+    const cur=x.cur||"$";
+    const funded=Number(x.funded||0);
+    const spent=Number(x.spent||0);
+    const rem=Math.max(0,funded-spent);
+    const isLow=rem<=0 || (funded>0 && rem<=funded*0.2);
 
-  $("list").replaceChildren(...rows.map(([id,x])=>{
-    const inf=getInfo(x),cur=x.cur||"$";
-    const card=el("div","","card"+(inf.state==="bad"?" low-alert":inf.state==="wa"?" warn-alert":""));
+    const card=el("div","","card"+(isLow?" low":""));
 
     const top=el("div","","c-top");
-    const leftBox=el("div","");
-    leftBox.append(el("div",x.name,"c-name"));
-    if(x.acc)leftBox.append(el("div",x.acc,"c-sub"));
-    top.append(leftBox,el("span",inf.label,"pill "+inf.state));
+    const info=el("div","");
+    info.append(el("div",x.name,"c-name"));
+    info.append(el("div",`Funded: ${fmt(cur,funded)}  •  Spent: ${fmt(cur,spent)}`,"c-meta"));
+    top.append(info);
     card.append(top);
 
-    const hero=el("div","","fund-hero");
-    const remTxt=el("div","");
-    remTxt.append(el("div","Remaining Fund","mu"),el("div",fmtMoney(cur,inf.rem),"fund-amt"));
-    const dTxt=inf.daysLeft===null?"Set daily spend":`~${inf.daysLeft.toFixed(1)} days left`;
-    hero.append(remTxt,el("div",dTxt,"fund-days "+inf.state));
-    card.append(hero);
-
-    const pct=inf.added>0?Math.max(0,Math.min(100,(inf.rem/inf.added)*100)):0;
-    const bar=el("div","","bar "+inf.state),fill=el("i","");
-    fill.style.width=pct+"%";bar.append(fill);card.append(bar);
-
-    const mg=el("div","","meta-grid");
-    for(const[t,v]of[["Added",fmtMoney(cur,inf.added)],["Spent",fmtMoney(cur,inf.spent)],["Daily",inf.daily?fmtMoney(cur,inf.daily)+"/d":"—"]]){
-      const mb=el("div","","meta-box");mb.append(el("small",t),el("strong",v));mg.append(mb);
-    }
-    card.append(mg);
+    const remBox=el("div","","rem-box");
+    remBox.append(el("span","Remaining Fund","rem-lbl"));
+    remBox.append(el("span",fmt(cur,rem),"rem-amt"+(isLow?" low":"")));
+    card.append(remBox);
 
     const todayStr=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
-    const msg=()=>{
-      const statusLine=inf.state==="bad"
-        ?`⚠️ *LOW FUND ALERT:* Please top up soon to avoid ad pause.`
-        :inf.state==="wa"
-          ?`⏳ *Heads up:* Fund may run out in ~${inf.daysLeft.toFixed(1)} days.`
-          :`✅ *Status:* Sufficient balance for smooth delivery.`;
+    const statusMsg=()=>{
       return[
-        `📊 *ALPHA ADS — DAILY FUND UPDATE*`,
+        `📊 *ALPHA ADS — FUND STATUS*`,
         `━━━━━━━━━━━━━━━━━━`,
-        `📅 *Date:* ${todayStr}`,
         `👤 *Client:* ${x.name}`,
-        x.acc?`🆔 *Account:* ${x.acc}`:null,
+        `📅 *Date:* ${todayStr}`,
         ``,
-        `💰 *Total Added:* ${fmtMoney(cur,inf.added)}`,
-        `💸 *Total Spent:* ${fmtMoney(cur,inf.spent)}`,
-        `🟢 *Remaining Fund:* *${fmtMoney(cur,inf.rem)}*`,
-        inf.daily?`⏱️ *Est. Runway:* ~${inf.daysLeft.toFixed(1)} day(s)`:null,
+        `💰 *Total Funded:* ${fmt(cur,funded)}`,
+        `💸 *Total Spent:* ${fmt(cur,spent)}`,
+        `🟢 *Remaining Fund:* *${fmt(cur,rem)}*`,
         ``,
-        statusLine,
+        `━━━━━━━━━━━━━━━━━━`,
+        `💳 *FOR TOP-UP PAYMENT (USDT - BEP20):*`,
+        `${cfg.bep}`,
+        ``,
+        `⚠️ *Note:* Please send *Fund Amount + ${cfg.fee}% Top-Up Fee* on the BEP20 address above so your account gets funded quickly.`,
         `— *Alpha Ads Agency*`
-      ].filter(Boolean).join("\n");
+      ].join("\n");
     };
 
     const inlineWrap=el("div","");
-    const showQuick=(type)=>{
+    const openInput=(mode)=>{
       inlineWrap.replaceChildren();
       const box=el("div","","inline-box");
       const inp=el("input","");inp.type="number";inp.step="0.01";inp.min="0.01";
-      inp.placeholder=type==="add"?`Add fund (${cur})`:`Add spend (${cur})`;
-      const ok=el("button",type==="add"?"Add":"Save","btn-xs btn-ok");ok.type="button";
+      inp.placeholder=mode==="spend"?`Kitna spend hua? (${cur})`:`Kitna top-up add hua? (${cur})`;
+      const ok=el("button",mode==="spend"?"Cut Spend":"Add Fund",mode==="spend"?"btn-xs btn-spend":"btn-xs btn-add");
+      ok.type="button";
       ok.onclick=()=>{
-        const v=Number(inp.value);if(!(v>0))return;
-        if(type==="add")x.added=Number(x.added||0)+v;
-        else x.spent=Number(x.spent||0)+v;
-        items[id]=x;saveLocal();render();
+        const v=Number(inp.value);
+        if(!(v>0))return;
+        if(mode==="spend")x.spent=Number(x.spent||0)+v;
+        else x.funded=Number(x.funded||0)+v;
+        x.updatedAt=Date.now();
+        items[id]=x;saveData();render();
       };
       const cancel=el("button","✕","btn-xs");cancel.type="button";
       cancel.onclick=()=>inlineWrap.replaceChildren();
@@ -350,66 +257,56 @@ function render(){
     };
 
     const acts=el("div","","acts");
-    const addB=el("button","+ Fund","btn-ok");addB.type="button";addB.onclick=()=>showQuick("add");
-    const spdB=el("button","- Spend");spdB.type="button";spdB.onclick=()=>showQuick("spend");
-    acts.append(addB,spdB,copyBtn(msg,"📋 Copy"));
+    const spendBtn=el("button","💸 Spend","btn-spend");spendBtn.type="button";
+    spendBtn.onclick=()=>openInput("spend");
+    const topupBtn=el("button","+ Fund","btn-add");topupBtn.type="button";
+    topupBtn.onclick=()=>openInput("fund");
+    acts.append(spendBtn,topupBtn,copyBtn(statusMsg,"📋 Copy Status"));
 
-    const wa=el("a","WhatsApp","btn btn-wa");
-    wa.href="https://wa.me/?text="+encodeURIComponent(msg());
-    wa.target="_blank";wa.rel="noopener";acts.append(wa);
+    const wa=el("a","WhatsApp","btn btn-add");
+    wa.href="https://wa.me/?text="+encodeURIComponent(statusMsg());
+    wa.target="_blank";wa.rel="noopener";
+    acts.append(wa);
 
-    const ed=el("button","Edit");ed.type="button";
-    ed.onclick=()=>{
-      editing=id;$("formHeading").textContent="✏️ Edit Account";
-      $("name").value=x.name||"";$("cur").value=x.cur||"$";$("acc").value=x.acc||"";
-      $("added").value=x.added||0;$("spent").value=x.spent||0;
-      $("daily").value=x.daily||"";$("alertAt").value=x.alertAt||"";
-      $("save").textContent="Save Changes";scrollTo({top:0,behavior:"smooth"});
-    };
-    const del=el("button","Delete","btn-del");del.type="button";
+    const del=el("button","🗑️","btn-xs btn-del");del.type="button";
+    del.style.flex="0 0 auto";
     del.onclick=()=>{
       if(!del.dataset.sure){del.dataset.sure=1;del.textContent="Sure?";return}
-      delete items[id];if(editing===id)reset();saveLocal();render();
+      delete items[id];saveData();render();
     };
-    acts.append(ed,del);
+    acts.append(del);
+
     card.append(acts,inlineWrap);
-    return card;
-  }));
-
-  if(!rows.length)$("list").append(el("div",all.length?"No matching account.":"Abhi koi account add nahi hai. Upar se add karo!","card mu"));
+    list.append(card);
+  }
 }
 
-function reset(){
-  editing=null;$("formHeading").textContent="⚡ Add Ad Account";
-  for(const k of["name","acc","added","spent","daily","alertAt"])$(k).value="";
-  $("cur").value="$";$("save").textContent="+ Account Save Karo";
-}
-$("resetBtn").onclick=reset;
-
-$("save").onclick=()=>{
+$("addClient").onclick=()=>{
   const name=$("name").value.trim();
+  const funded=Number($("funded").value||0);
   if(!name){$("name").focus();return}
-  const x={
-    name,
-    cur:$("cur").value,
-    acc:$("acc").value.trim(),
-    added:Math.max(0,Number($("added").value||0)),
-    spent:Math.max(0,Number($("spent").value||0)),
-    daily:Math.max(0,Number($("daily").value||0)),
-    alertAt:Math.max(0,Number($("alertAt").value||0))
-  };
-  const id=editing||"f"+Date.now();
-  items[id]=x;saveLocal();reset();render();
+  const id="c"+Date.now();
+  items[id]={name,cur:$("cur").value,funded:Math.max(0,funded),spent:0,updatedAt:Date.now()};
+  $("name").value="";$("funded").value="";
+  saveData();render();
 };
 
-$("q").oninput=$("filter").onchange=render;
-document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
-  const t=$(b.dataset.go);(t.closest(".card")||t).scrollIntoView({behavior:"smooth"});
-});
+$("saveCfg").onclick=()=>{
+  const b=$("bepAddr").value.trim();
+  const f=Number($("feePct").value);
+  if(b)cfg.bep=b;
+  if(!Number.isNaN(f)&&f>=0)cfg.fee=f;
+  saveCfgData();render();
+  $("cfgMsg").textContent="✓ Saved! Status message updated.";
+  setTimeout(()=>$("cfgMsg").textContent="",2000);
+};
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 try{items=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-reset();render();
+try{cfg={...DEFAULT_CFG,...JSON.parse(localStorage.getItem(CFG_KEY)||"{}")}}catch(e){}
+$("bepAddr").value=cfg.bep;
+$("feePct").value=cfg.fee;
+render();
 </script>
 </body>
 </html>
