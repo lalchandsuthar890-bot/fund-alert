@@ -1,311 +1,519 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head> <link rel="apple-touch-icon" href="logo.png.jpeg.jpeg">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Alpha Fund</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#4f46e5">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ALPHA FUND — Smart Tracker</title>
 <style>
-:root{
-  --bg:#f4f6fb;
-  --card:#ffffff;
-  --card2:#f1f5f9;
-  --line:#e2e8f0;
-  --text:#0f172a;
-  --muted:#64748b;
-  --accent:#4f46e5;
-  --accent-bg:#eef2ff;
-  --ok:#059669;
-  --ok-bg:#ecfdf5;
-  --bad:#dc2626;
-  --bad-bg:#fef2f2;
-  --shadow:0 4px 14px rgba(15,23,42,.05);
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font:14px/1.45 'Inter',system-ui,-apple-system,sans-serif;
-  min-height:100vh;
-}
-main{max-width:520px;margin:auto;padding:16px 14px 40px}
+  :root {
+    --bg: #f4f5fa;
+    --card: #ffffff;
+    --primary: #5b46e5;
+    --primary-dark: #4531c4;
+    --text: #111827;
+    --muted: #6b7280;
+    --green: #059669;
+    --green-bg: #d1fae5;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+    --border: #e5e7eb;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 14px 14px 60px; max-width: 520px; margin: 0 auto; }
 
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px}
-.topbar h1{margin:0;font:700 22px 'Space Grotesk',sans-serif;color:var(--text)}
-.topbar h1 span{color:var(--accent)}
-.badge{
-  font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-bg);
-  border:1px solid rgba(5,150,105,.25);padding:5px 10px;border-radius:999px;
-}
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .brand { font-size: 22px; font-weight: 900; letter-spacing: 0.5px; color: var(--text); }
+  .brand span { color: var(--primary); }
+  .badge-top { background: var(--green-bg); color: var(--green); padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.3px; }
 
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:15px;margin-bottom:12px;box-shadow:var(--shadow);
-}
-.card.low{border-color:rgba(220,38,38,.45)}
-.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.card-hd h2{margin:0;font:700 15px 'Space Grotesk',sans-serif}
+  /* Collapsible Settings */
+  details.settings { background: var(--card); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); }
+  details.settings summary { font-size: 13px; font-weight: 700; color: var(--primary); cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; }
+  details.settings summary::-webkit-details-marker { display: none; }
+  .settings-body { margin-top: 12px; display: grid; gap: 10px; }
 
-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:9px}
-input,select{
-  width:100%;min-width:0;font:14px 'Inter',sans-serif;color:var(--text);
-  background:#f8fafc;border:1px solid var(--line);border-radius:10px;
-  padding:10px 12px;margin-top:4px;
-}
-input:focus,select:focus{outline:none;border-color:var(--accent);background:#fff}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}
+  /* Card */
+  .card { background: var(--card); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+  .card-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
 
-button,a.btn{
-  font:600 13px 'Inter',sans-serif;color:var(--text);
-  background:#fff;border:1px solid var(--line);border-radius:10px;
-  padding:9px 12px;min-height:38px;cursor:pointer;text-decoration:none;
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;
-}
-button:active,a.btn:active{transform:scale(.97);background:var(--card2)}
-button.primary{
-  width:100%;min-height:44px;margin-top:12px;
-  background:var(--accent);color:#fff;border:0;
-  font-weight:700;font-size:14px;border-radius:12px;
-  box-shadow:0 5px 14px rgba(79,70,229,.22);
-}
-.btn-xs{padding:6px 10px;min-height:30px;font-size:11.5px;border-radius:8px}
-.btn-spend{background:#fff7ed;border-color:rgba(234,88,12,.3);color:#c2410c;font-weight:700}
-.btn-add{background:var(--ok-bg);border-color:rgba(5,150,105,.3);color:var(--ok);font-weight:700}
-.btn-copy{background:var(--accent-bg);border-color:rgba(79,70,229,.3);color:var(--accent);font-weight:700}
-.btn-del{color:var(--bad);border-color:rgba(220,38,38,.25);background:var(--bad-bg)}
+  /* Form */
+  .row { display: grid; grid-template-columns: 1fr 110px; gap: 10px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #f9fafb; color: var(--text); outline: none; transition: 0.2s; }
+  input:focus, select:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(91,70,229,0.12); }
 
-/* Client Fund Card */
-.c-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.c-name{font:700 17px 'Space Grotesk',sans-serif;color:var(--text)}
-.c-meta{font-size:12px;color:var(--muted);margin-top:2px}
-.rem-box{
-  display:flex;align-items:center;justify-content:space-between;
-  background:#f8fafc;border:1px solid var(--line);border-radius:12px;
-  padding:12px 14px;margin:10px 0;
-}
-.rem-lbl{font-size:12px;color:var(--muted);font-weight:600}
-.rem-amt{font:700 26px 'Space Grotesk',sans-serif;color:var(--text)}
-.rem-amt.low{color:var(--bad)}
+  /* Buttons */
+  .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.15s; }
+  .btn-primary { background: linear-gradient(135deg, #5b46e5, #4338ca); color: #fff; margin-top: 12px; box-shadow: 0 4px 12px rgba(91,70,229,0.3); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-sm { padding: 8px 10px; font-size: 12px; border-radius: 9px; font-weight: 700; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  .btn-green { background: var(--green-bg); color: var(--green); }
+  .btn-blue { background: #e0e7ff; color: var(--primary); }
+  .btn-amber { background: var(--amber-bg); color: var(--amber); }
+  .btn-red { background: var(--red-bg); color: var(--red); }
+  .btn-tg { background: #0088cc; color: #fff; }
+  .btn-gray { background: #f3f4f6; color: #374151; }
 
-.inline-box{display:flex;gap:6px;margin-top:9px}
-.inline-box input{margin:0;flex:1;padding:9px 11px}
+  /* Summary Bar */
+  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .sum-box { background: linear-gradient(135deg, #312e81, #4f46e5); color: #fff; padding: 12px 10px; border-radius: 14px; text-align: center; }
+  .sum-box small { font-size: 10px; opacity: 0.8; display: block; margin-bottom: 3px; text-transform: uppercase; font-weight: 600; }
+  .sum-box b { font-size: 16px; font-weight: 800; }
 
-.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.acts>*{flex:1;min-width:85px}
-.mu{color:var(--muted);font-size:12px}
-details.cfg summary{font-size:12.5px;font-weight:700;color:var(--accent);cursor:pointer}
+  /* Client Card */
+  .client-card { background: var(--card); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 3px 10px rgba(0,0,0,0.03); }
+  .c-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .c-name { font-size: 16px; font-weight: 800; color: var(--text); }
+  .c-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .c-bal { text-align: right; }
+  .c-bal small { font-size: 10px; color: var(--muted); font-weight: 700; display: block; text-transform: uppercase; }
+  .c-bal b { font-size: 20px; font-weight: 900; }
+  .bal-pos { color: var(--green); }
+  .bal-low { color: var(--amber); }
+  .bal-neg { color: var(--red); }
+
+  .c-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f9fafb; padding: 10px; border-radius: 10px; margin-bottom: 12px; }
+  .c-stat-item small { font-size: 10px; color: var(--muted); display: block; font-weight: 600; }
+  .c-stat-item b { font-size: 14px; font-weight: 800; }
+
+  /* Action Grid */
+  .c-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .c-actions-2 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+
+  /* History Log */
+  .history-box { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }
+  .hist-title { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; cursor: pointer; }
+  .hist-list { max-height: 180px; overflow-y: auto; display: grid; gap: 6px; }
+  .hist-item { display: flex; justify-content: space-between; align-items: center; font-size: 12px; background: #f9fafb; padding: 7px 10px; border-radius: 8px; border-left: 3px solid var(--border); }
+  .hist-item.add { border-left-color: var(--green); }
+  .hist-item.spend { border-left-color: var(--red); }
+  .hist-item small { display: block; font-size: 10px; color: var(--muted); }
+  .hist-del { background: none; border: none; color: #9ca3af; font-size: 13px; cursor: pointer; padding: 2px 6px; }
+  .hist-del:hover { color: var(--red); }
+
+  /* Toast */
+  #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; display: none; z-index: 999; box-shadow: 0 6px 20px rgba(0,0,0,0.25); white-space: nowrap; }
+  .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 14px; background: var(--card); border-radius: var(--radius); border: 1px dashed var(--border); }
+
+  /* Modal */
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+  .modal { background: #fff; border-radius: 16px; padding: 18px; width: 100%; max-width: 380px; }
+  .modal h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+  .modal p { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+  .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
 </style>
 </head>
 <body>
-<main>
-  <div class="topbar">
-    <h1>ALPHA <span>FUND</span></h1>
-    <span class="badge">● +6% TOP-UP</span>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">ALPHA <span>FUND</span></div>
+    <div class="badge-top" id="feeBadge">• +6% TOP-UP</div>
   </div>
 
-  <!-- BEP20 Payment Address Setting -->
-  <div class="card">
-    <details class="cfg">
-      <summary>💳 BEP20 Payment Address &amp; Fee Settings</summary>
-      <label>USDT BEP20 Address (Status me niche jayega)
-        <input id="bepAddr" maxlength="120" placeholder="0x...">
-      </label>
-      <div class="row">
-        <label>Top-up Fee (%)
-          <input id="feePct" type="number" min="0" max="100" step="0.5" placeholder="6">
-        </label>
-        <div style="display:flex;align-items:end">
-          <button type="button" class="primary" id="saveCfg" style="margin:0;min-height:40px">Save Settings</button>
+  <!-- Settings -->
+  <details class="settings">
+    <summary>▶ 💳 BEP20 Payment Address, Fee & Bot Settings</summary>
+    <div class="settings-body">
+      <div>
+        <label>BEP20 (USDT) Wallet Address</label>
+        <input type="text" id="setAddr" placeholder="0x...">
+      </div>
+      <div class="row-2">
+        <div>
+          <label>Top-Up Fee (%)</label>
+          <input type="number" id="setFee" step="0.5" placeholder="6">
+        </div>
+        <div>
+          <label>Telegram Bot Token</label>
+          <input type="text" id="setToken" placeholder="929846...:AAFy...">
         </div>
       </div>
-      <p class="mu" id="cfgMsg" style="margin:6px 0 0"></p>
-    </details>
+      <button class="btn btn-sm btn-primary" style="margin-top:4px;padding:10px" onclick="saveSettings()">💾 Save Settings</button>
+    </div>
+  </details>
+
+  <!-- Summary -->
+  <div class="summary">
+    <div class="sum-box">
+      <small>Total Funded</small>
+      <b id="sumFund">$0</b>
+    </div>
+    <div class="sum-box">
+      <small>Total Spent</small>
+      <b id="sumSpend">$0</b>
+    </div>
+    <div class="sum-box">
+      <small>Remaining</small>
+      <b id="sumRem">$0</b>
+    </div>
   </div>
 
-  <!-- Add Client Form -->
+  <!-- Add New Client -->
   <div class="card">
-    <div class="card-hd">
-      <h2>⚡ Add New Client Fund</h2>
-    </div>
-    <div class="row">
-      <label style="flex:2">Client ka naam
-        <input id="name" placeholder="e.g. Rahul Trades" maxlength="80">
-      </label>
-      <label>Currency
-        <select id="cur">
+    <div class="card-title">⚡ Add New Client Fund</div>
+    <div class="row" style="margin-bottom:10px">
+      <div>
+        <label>Client ka naam</label>
+        <input type="text" id="cName" placeholder="e.g. Rahul Trades">
+      </div>
+      <div>
+        <label>Currency</label>
+        <select id="cCur">
           <option value="$">$ USD</option>
           <option value="₹">₹ INR</option>
         </select>
-      </label>
+      </div>
     </div>
-    <label>First Funded Amount (e.g. 50)
-      <input id="funded" type="number" step="0.01" min="0" inputmode="decimal" placeholder="50">
-    </label>
-    <button class="primary" id="addClient" type="button">+ Client Add Karo</button>
+    <div class="row-2">
+      <div>
+        <label>First Funded Amount</label>
+        <input type="number" id="cAmt" step="0.01" placeholder="50">
+      </div>
+      <div>
+        <label>Telegram Chat ID (opt.)</label>
+        <input type="text" id="cTg" placeholder="e.g. 8131648768">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="addClient()">+ Client Add Karo</button>
   </div>
 
   <!-- Client List -->
-  <div id="list"></div>
-</main>
+  <div id="clientList"></div>
+
+  <!-- Action Modal (Add Fund / Update Total Spent) -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h3 id="mTitle">Update</h3>
+      <p id="mDesc"></p>
+      <label id="mLabel">Amount</label>
+      <input type="number" id="mInput" step="0.01" placeholder="0">
+      <label style="margin-top:10px">Note (optional)</label>
+      <input type="text" id="mNote" placeholder="e.g. BEP20 top-up / Ads live spend">
+      <div class="modal-btns">
+        <button class="btn btn-sm btn-gray" style="padding:11px" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-sm btn-primary" style="margin-top:0;padding:11px" id="mSaveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
 
 <script>
-const $=i=>document.getElementById(i);
-const KEY="alphaFund_simple_v1", CFG_KEY="alphaFund_cfg_v1";
-const DEFAULT_CFG={bep:"0xDEFC6E7Ce3A2245E1920C85669d95f33e1249aab",fee:6};
+  const LS_KEY = "alpha_fund_v2_clients";
+  const SET_KEY = "alpha_fund_v2_settings";
 
-let items={}, cfg={...DEFAULT_CFG};
-
-const fmt=(cur,n)=>{
-  const v=Number(n||0);
-  if(cur==="₹")return "₹"+v.toLocaleString("en-IN",{maximumFractionDigits:2});
-  return "$"+v.toLocaleString("en-US",{maximumFractionDigits:2});
-};
-
-function saveData(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
-function saveCfgData(){try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg))}catch(e){}}
-
-function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
-
-function copyBtn(get,label="📋 Copy Status",cls="btn-copy"){
-  const b=el("button",label,cls);b.type="button";
-  b.onclick=async()=>{
-    const txt=get();let ok=false;
-    try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
-      const t=document.createElement("textarea");t.value=txt;document.body.append(t);t.select();
-      try{ok=document.execCommand("copy")}catch(_){}t.remove();
-    }
-    b.textContent=ok?"✓ Copied":"Error";
-    setTimeout(()=>b.textContent=label,1400);
+  let settings = JSON.parse(localStorage.getItem(SET_KEY) || "null") || {
+    addr: "",
+    fee: 6,
+    token: "9298462349:AAFyAv05rHupzcy3xj_VFndNAwRc3WI3m-Y"
   };
-  return b;
-}
+  let clients = JSON.parse(localStorage.getItem(LS_KEY) || "[]");
+  let openHist = {};
+  let activeModal = null;
 
-function render(){
-  const all=Object.entries(items).sort((a,b)=>b[1].updatedAt-a[1].updatedAt);
-  const list=$("list");list.replaceChildren();
-
-  if(!all.length){
-    list.append(el("div","Abhi koi client nahi hai. Upar se first funded amount daal kar add karo.","card mu"));
-    return;
+  function saveAll() {
+    localStorage.setItem(LS_KEY, JSON.stringify(clients));
+    render();
   }
 
-  for(const[id,x]of all){
-    const cur=x.cur||"$";
-    const funded=Number(x.funded||0);
-    const spent=Number(x.spent||0);
-    const rem=Math.max(0,funded-spent);
-    const isLow=rem<=0 || (funded>0 && rem<=funded*0.2);
-
-    const card=el("div","","card"+(isLow?" low":""));
-
-    const top=el("div","","c-top");
-    const info=el("div","");
-    info.append(el("div",x.name,"c-name"));
-    info.append(el("div",`Funded: ${fmt(cur,funded)}  •  Spent: ${fmt(cur,spent)}`,"c-meta"));
-    top.append(info);
-    card.append(top);
-
-    const remBox=el("div","","rem-box");
-    remBox.append(el("span","Remaining Fund","rem-lbl"));
-    remBox.append(el("span",fmt(cur,rem),"rem-amt"+(isLow?" low":"")));
-    card.append(remBox);
-
-    const todayStr=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
-    const statusMsg=()=>{
-      return[
-        `📊 *ALPHA ADS — FUND STATUS*`,
-        `━━━━━━━━━━━━━━━━━━`,
-        `👤 *Client:* ${x.name}`,
-        `📅 *Date:* ${todayStr}`,
-        ``,
-        `💰 *Total Funded:* ${fmt(cur,funded)}`,
-        `💸 *Total Spent:* ${fmt(cur,spent)}`,
-        `🟢 *Remaining Fund:* *${fmt(cur,rem)}*`,
-        ``,
-        `━━━━━━━━━━━━━━━━━━`,
-        `💳 *FOR TOP-UP PAYMENT (USDT - BEP20):*`,
-        `${cfg.bep}`,
-        ``,
-        `⚠️ *Note:* Please send *Fund Amount + ${cfg.fee}% Top-Up Fee* on the BEP20 address above so your account gets funded quickly.`,
-        `— *Alpha Ads Agency*`
-      ].join("\n");
-    };
-
-    const inlineWrap=el("div","");
-    const openInput=(mode)=>{
-      inlineWrap.replaceChildren();
-      const box=el("div","","inline-box");
-      const inp=el("input","");inp.type="number";inp.step="0.01";inp.min="0.01";
-      inp.placeholder=mode==="spend"?`Kitna spend hua? (${cur})`:`Kitna top-up add hua? (${cur})`;
-      const ok=el("button",mode==="spend"?"Cut Spend":"Add Fund",mode==="spend"?"btn-xs btn-spend":"btn-xs btn-add");
-      ok.type="button";
-      ok.onclick=()=>{
-        const v=Number(inp.value);
-        if(!(v>0))return;
-        if(mode==="spend")x.spent=Number(x.spent||0)+v;
-        else x.funded=Number(x.funded||0)+v;
-        x.updatedAt=Date.now();
-        items[id]=x;saveData();render();
-      };
-      const cancel=el("button","✕","btn-xs");cancel.type="button";
-      cancel.onclick=()=>inlineWrap.replaceChildren();
-      box.append(inp,ok,cancel);inlineWrap.append(box);inp.focus();
-    };
-
-    const acts=el("div","","acts");
-    const spendBtn=el("button","💸 Spend","btn-spend");spendBtn.type="button";
-    spendBtn.onclick=()=>openInput("spend");
-    const topupBtn=el("button","+ Fund","btn-add");topupBtn.type="button";
-    topupBtn.onclick=()=>openInput("fund");
-    acts.append(spendBtn,topupBtn,copyBtn(statusMsg,"📋 Copy Status"));
-
-    const wa=el("a","WhatsApp","btn btn-add");
-    wa.href="https://wa.me/?text="+encodeURIComponent(statusMsg());
-    wa.target="_blank";wa.rel="noopener";
-    acts.append(wa);
-
-    const del=el("button","🗑️","btn-xs btn-del");del.type="button";
-    del.style.flex="0 0 auto";
-    del.onclick=()=>{
-      if(!del.dataset.sure){del.dataset.sure=1;del.textContent="Sure?";return}
-      delete items[id];saveData();render();
-    };
-    acts.append(del);
-
-    card.append(acts,inlineWrap);
-    list.append(card);
+  function saveSettings() {
+    settings.addr = document.getElementById("setAddr").value.trim();
+    settings.fee = parseFloat(document.getElementById("setFee").value) || 0;
+    settings.token = document.getElementById("setToken").value.trim();
+    localStorage.setItem(SET_KEY, JSON.stringify(settings));
+    document.getElementById("feeBadge").textContent = "• +" + settings.fee + "% TOP-UP";
+    toast("✅ Settings saved!");
   }
-}
 
-$("addClient").onclick=()=>{
-  const name=$("name").value.trim();
-  const funded=Number($("funded").value||0);
-  if(!name){$("name").focus();return}
-  const id="c"+Date.now();
-  items[id]={name,cur:$("cur").value,funded:Math.max(0,funded),spent:0,updatedAt:Date.now()};
-  $("name").value="";$("funded").value="";
-  saveData();render();
-};
+  function loadSettingsUI() {
+    document.getElementById("setAddr").value = settings.addr || "";
+    document.getElementById("setFee").value = settings.fee ?? 6;
+    document.getElementById("setToken").value = settings.token || "";
+    document.getElementById("feeBadge").textContent = "• +" + (settings.fee ?? 6) + "% TOP-UP";
+  }
 
-$("saveCfg").onclick=()=>{
-  const b=$("bepAddr").value.trim();
-  const f=Number($("feePct").value);
-  if(b)cfg.bep=b;
-  if(!Number.isNaN(f)&&f>=0)cfg.fee=f;
-  saveCfgData();render();
-  $("cfgMsg").textContent="✓ Saved! Status message updated.";
-  setTimeout(()=>$("cfgMsg").textContent="",2000);
-};
+  function nowStr() {
+    const d = new Date();
+    return d.toLocaleDateString("en-IN", { day:"2-digit", month:"short" }) + ", " +
+           d.toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit" });
+  }
 
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
-try{items=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-try{cfg={...DEFAULT_CFG,...JSON.parse(localStorage.getItem(CFG_KEY)||"{}")}}catch(e){}
-$("bepAddr").value=cfg.bep;
-$("feePct").value=cfg.fee;
-render();
+  function fmt(num, cur) {
+    const n = Math.round((Number(num) || 0) * 100) / 100;
+    return (n < 0 ? "-" : "") + cur + Math.abs(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  }
+
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => t.style.display = "none", 2600);
+  }
+
+  function calcClient(c) {
+    let funded = 0, spent = 0;
+    (c.logs || []).forEach(l => {
+      if (l.type === "add") funded += Number(l.amount) || 0;
+      if (l.type === "spend") spent += Number(l.amount) || 0;
+    });
+    const rem = Math.round((funded - spent) * 100) / 100;
+    return { funded: Math.round(funded * 100) / 100, spent: Math.round(spent * 100) / 100, rem };
+  }
+
+  function addClient() {
+    const name = document.getElementById("cName").value.trim();
+    const cur = document.getElementById("cCur").value;
+    const amt = parseFloat(document.getElementById("cAmt").value) || 0;
+    const tg = document.getElementById("cTg").value.trim();
+
+    if (!name) return toast("Client ka naam daal bhai!");
+    if (amt <= 0) return toast("First funded amount daal!");
+
+    const c = {
+      id: Date.now(),
+      name,
+      cur,
+      tg,
+      logs: [{
+        id: Date.now() + 1,
+        type: "add",
+        amount: amt,
+        note: "First fund added",
+        date: nowStr()
+      }]
+    };
+    clients.unshift(c);
+    document.getElementById("cName").value = "";
+    document.getElementById("cAmt").value = "";
+    document.getElementById("cTg").value = "";
+    saveAll();
+    toast("✅ " + name + " add ho gaya!");
+  }
+
+  // Modal Functions
+  function openAddFund(id) {
+    const c = clients.find(x => x.id === id);
+    if (!c) return;
+    activeModal = { type: "add", id };
+    document.getElementById("mTitle").textContent = "➕ Add Fund — " + c.name;
+    document.getElementById("mDesc").textContent = "Naya top-up amount daal. Ye pichle total funded mein jud jayega.";
+    document.getElementById("mLabel").textContent = "Top-Up Amount (" + c.cur + ")";
+    document.getElementById("mInput").value = "";
+    document.getElementById("mNote").value = "Top-up added";
+    document.getElementById("modalBg").style.display = "flex";
+    document.getElementById("mInput").focus();
+  }
+
+  function openSetSpend(id) {
+    const c = clients.find(x => x.id === id);
+    if (!c) return;
+    const { spent } = calcClient(c);
+    activeModal = { type: "set_spend", id, oldSpent: spent };
+    document.getElementById("mTitle").textContent = "🔄 Update Total Spent — " + c.name;
+    document.getElementById("mDesc").innerHTML =
+      "Abhi tak total spent: <b>" + fmt(spent, c.cur) + "</b>.<br>Ads Manager mein jitna <b>total spend</b> dikh raha hai seedha wahi number daal de (jaise 25 se 27 hua to <b>27</b> daal) — app apne aap sirf <b>+2</b> ka difference katega!";
+    document.getElementById("mLabel").textContent = "New Total Spent (" + c.cur + ")";
+    document.getElementById("mInput").value = spent;
+    document.getElementById("mNote").value = "Spend updated";
+    document.getElementById("modalBg").style.display = "flex";
+    document.getElementById("mInput").focus();
+  }
+
+  function closeModal() {
+    document.getElementById("modalBg").style.display = "none";
+    activeModal = null;
+  }
+
+  document.getElementById("mSaveBtn").onclick = function() {
+    if (!activeModal) return;
+    const c = clients.find(x => x.id === activeModal.id);
+    if (!c) return closeModal();
+
+    const val = parseFloat(document.getElementById("mInput").value);
+    const note = document.getElementById("mNote").value.trim();
+
+    if (isNaN(val) || val < 0) return toast("Sahi number daal!");
+
+    if (activeModal.type === "add") {
+      if (val <= 0) return toast("Amount 0 se bada hona chahiye!");
+      c.logs.unshift({ id: Date.now(), type: "add", amount: val, note: note || "Fund added", date: nowStr() });
+      toast("✅ " + fmt(val, c.cur) + " add ho gaya!");
+    } else if (activeModal.type === "set_spend") {
+      const diff = Math.round((val - activeModal.oldSpent) * 100) / 100;
+      if (diff === 0) { closeModal(); return toast("Koi change nahi hai!"); }
+      c.logs.unshift({
+        id: Date.now(),
+        type: "spend",
+        amount: diff,
+        note: (note || "Spend update") + " (Total: " + fmt(val, c.cur) + ")",
+        date: nowStr()
+      });
+      toast("✅ Spend updated! (" + (diff > 0 ? "+" : "") + fmt(diff, c.cur) + ")");
+    }
+    closeModal();
+    saveAll();
+  };
+
+  function deleteLog(cid, lid) {
+    const c = clients.find(x => x.id === cid);
+    if (!c) return;
+    if (!confirm("Ye entry delete karni hai?")) return;
+    c.logs = c.logs.filter(l => l.id !== lid);
+    saveAll();
+    toast("🗑️ Entry deleted");
+  }
+
+  function deleteClient(cid) {
+    if (!confirm("Poora client aur uski history delete karein?")) return;
+    clients = clients.filter(x => x.id !== cid);
+    saveAll();
+    toast("🗑️ Client deleted");
+  }
+
+  function editTg(cid) {
+    const c = clients.find(x => x.id === cid);
+    if (!c) return;
+    const n = prompt("Client ka Telegram Chat ID daalo:", c.tg || "");
+    if (n !== null) {
+      c.tg = n.trim();
+      saveAll();
+      toast("✅ Chat ID saved!");
+    }
+  }
+
+  function buildStatusText(c) {
+    const { funded, spent, rem } = calcClient(c);
+    let txt = "⚡ ALPHA FUND — LIVE STATUS\n" +
+              "━━━━━━━━━━━━━━━━━━\n" +
+              "👤 Client: " + c.name + "\n" +
+              "💰 Total Funded: " + fmt(funded, c.cur) + "\n" +
+              "📉 Total Spent: " + fmt(spent, c.cur) + "\n" +
+              "✅ Remaining: " + fmt(rem, c.cur) + "\n" +
+              "🕒 Updated: " + nowStr();
+    if (rem <= 10 && settings.addr) {
+      txt += "\n\n⚠️ Low balance! Next top-up (+" + settings.fee + "% fee):\nBEP20 (USDT): " + settings.addr;
+    }
+    return txt;
+  }
+
+  function copyStatus(cid) {
+    const c = clients.find(x => x.id === cid);
+    if (!c) return;
+    const txt = buildStatusText(c);
+    navigator.clipboard.writeText(txt).then(() => toast("📋 Status copied!")).catch(() => toast("Copy failed"));
+  }
+
+  function sendTelegram(cid) {
+    const c = clients.find(x => x.id === cid);
+    if (!c) return;
+    if (!c.tg) return editTg(cid);
+    if (!settings.token) return toast("Pehle Settings mein Bot Token daal!");
+
+    const txt = buildStatusText(c);
+    toast("⏳ Sending to Telegram...");
+    fetch("https://api.telegram.org/bot" + settings.token + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: c.tg, text: txt })
+    })
+    .then(r => r.json())
+    .then(res => {
+      if (res.ok) toast("✅ Client ko Telegram par bhej diya!");
+      else toast("❌ Error: Client ne bot /start kiya hai?");
+    })
+    .catch(() => toast("❌ Network error!"));
+  }
+
+  function toggleHist(id) {
+    openHist[id] = !openHist[id];
+    render();
+  }
+
+  function render() {
+    const list = document.getElementById("clientList");
+    let tFund = 0, tSpend = 0, tRem = 0;
+
+    clients.forEach(c => {
+      const s = calcClient(c);
+      if (c.cur === "$") { tFund += s.funded; tSpend += s.spent; tRem += s.rem; }
+    });
+    document.getElementById("sumFund").textContent = fmt(tFund, "$");
+    document.getElementById("sumSpend").textContent = fmt(tSpend, "$");
+    document.getElementById("sumRem").textContent = fmt(tRem, "$");
+
+    if (!clients.length) {
+      list.innerHTML = `<div class="empty">Abhi koi client nahi hai. Upar se first funded amount daal kar add karo.</div>`;
+      return;
+    }
+
+    list.innerHTML = clients.map(c => {
+      const { funded, spent, rem } = calcClient(c);
+      const balCls = rem <= 0 ? "bal-neg" : (rem <= 15 ? "bal-low" : "bal-pos");
+      const showH = !!openHist[c.id];
+      const histHtml = (c.logs || []).map(l => `
+        <div class="hist-item ${l.type}">
+          <div>
+            <b>${l.type === "add" ? "➕ Added" : "📉 Spend"}: ${l.type === "add" ? "+" : ""}${fmt(l.amount, c.cur)}</b>
+            <small>${l.note || ""} • ${l.date}</small>
+          </div>
+          <button class="hist-del" onclick="deleteLog(${c.id}, ${l.id})" title="Delete">✕</button>
+        </div>
+      `).join("");
+
+      return `
+      <div class="client-card">
+        <div class="c-head">
+          <div>
+            <div class="c-name">${c.name}</div>
+            <div class="c-meta">TG: ${c.tg ? c.tg : "Not set"} • <a href="javascript:void(0)" onclick="editTg(${c.id})" style="color:var(--primary);text-decoration:none;font-weight:600">Edit ID</a></div>
+          </div>
+          <div class="c-bal">
+            <small>Remaining</small>
+            <b class="${balCls}">${fmt(rem, c.cur)}</b>
+          </div>
+        </div>
+
+        <div class="c-stats">
+          <div class="c-stat-item">
+            <small>Total Funded</small>
+            <b style="color:var(--green)">${fmt(funded, c.cur)}</b>
+          </div>
+          <div class="c-stat-item">
+            <small>Total Spent (Live)</small>
+            <b style="color:var(--red)">${fmt(spent, c.cur)}</b>
+          </div>
+        </div>
+
+        <div class="c-actions">
+          <button class="btn-sm btn-green" onclick="openAddFund(${c.id})">➕ Add Fund</button>
+          <button class="btn-sm btn-amber" onclick="openSetSpend(${c.id})">🔄 Update Total Spent</button>
+        </div>
+        <div class="c-actions-2">
+          <button class="btn-sm btn-tg" onclick="sendTelegram(${c.id})">📩 Send Status</button>
+          <button class="btn-sm btn-blue" onclick="copyStatus(${c.id})">📋 Copy</button>
+          <button class="btn-sm btn-red" onclick="deleteClient(${c.id})" title="Delete Client">🗑️</button>
+        </div>
+
+        <div class="history-box">
+          <div class="hist-title" onclick="toggleHist(${c.id})">
+            <span>🕒 Activity History (${(c.logs || []).length})</span>
+            <span>${showH ? "▲ Hide" : "▼ Show"}</span>
+          </div>
+          ${showH ? `<div class="hist-list">${histHtml}</div>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  loadSettingsUI();
+  render();
 </script>
 </body>
 </html>
